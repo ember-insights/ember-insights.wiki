@@ -15,3 +15,12 @@
 </script>
 ```
 
+### Setup Google Tracker
+
+```javascript
+EmberInsights.configure('environment', {
+  // ...
+  trackerFactory: EmberInsights.GoogleTracker.factory
+  // ...
+});
+```
