@@ -30,10 +30,12 @@ Set custom tracker object and tracker name using `with/1` helper.
 ```javascript
 EmberInsights.configure({
   trackerFactory: EmberInsights.GoogleTracker.with({
-    // Sets custom tracker object (available options are 'string' or 'function'), uses a 'ga' object by default.
-    trackerFun: '_ga',
     // Sets custom tracker name.
     name: 'customTracker',
+    // Sets custom tracker object (available options are 'string' or 'function'), uses a 'ga' object by default.
+    trackerFun: '_ga',
+    // Defines how to track transitions (available options are 'pageview', 'event'), uses a 'pageview' by default.
+    trackTransitionsAs: 'event',
     // Sets application specific fields.
     fields: { appName: 'appName', appId: 'appId', appVersion: 'appVersion' }
   })

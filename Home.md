@@ -1,3 +1,7 @@
+The Ember-Insights.js is an Ember.js based framework that lets you gather user-centered metrics and analyze them through web analytic platforms such as Google Ananlytics, as well as a process for mapping product goals to metrics.
+
+Try a [live demo](http://ember-insights.github.io/#example-component) as a simple show case.
+
 ## Trackers
 
 * `EmberInsights.ConsoleTracker` [[Using Console tracker]]
