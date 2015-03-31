@@ -71,7 +71,7 @@ Capture just only action such as 'action'.
   }
 ```
 
-Capture just only action such as 'actionOne' which is occured for 'outer(.index)' route.
+Capture just only action such as 'actionOne' which is occurred for 'outer(.index)' route.
 
 ```javascript
   insights: {
