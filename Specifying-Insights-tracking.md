@@ -91,6 +91,31 @@ Capture just only action such as 'actionOne' which is occurred for 'outer(.index
   }
 ```
 
+#### Example: Insights Mapping
+
+```javascript
+.track({
+  insights: {
+    ALL_TRANSITIONS: {
+      except: ['index', 'main.record', 'outer', 'outer.inner', 'outer.inner.nested']
+    }
+  }
+}).track({
+  insights: {
+    TRANSITIONS: ['index', 'outer.inner.nested'],
+    ACTIONS: ['a1'],
+    MAP: {
+      outer: {
+        ACTIONS: ['TRANSITION', 'a2'],
+        inner: {
+          ACTIONS: ['TRANSITION', 'a2', 'a3']
+        }
+      }
+    }
+  }
+});
+```
+
 ### Custom handler `dispatch/3`
 
 Each `insights` definition could provide its own `dispatch`er function and overwrite default `dispatch`er. The `dispatch/3` enables you
