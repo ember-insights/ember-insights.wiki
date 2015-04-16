@@ -25,34 +25,32 @@ var AbstractTracker = require('trackers/abstract-tracker')['default'];
 
 ### Example
 
-This example shows how to implement simple tracker that outputs all messages using `alert` function:
+This example shows how to implement a simple tracker that outputs all messages using `alert` function:
 
 ```javascript
-alertTrackerFactory = function() {
-  var logger = function(label, params) {
-    alert('[alertTracker].%@(%@)'.fmt(label, JSON.stringify(params)));
-  };
+/* global Ember, alert */
+import AbstractTracker from 'ember-insights/trackers/abstract-tracker';
 
-  var Tracker = AbstractTracker.extend({
-    getTracker: function() {
-      return logger;
-    },
-    set: function(key, value) {
-      logger('set', [key, value]);
-    },
-    send: function(fieldNameObj) {
-      logger('send', [fieldNameObj]);
-    },
-    sendEvent: function(category, action, label, value) {
-      logger('sendEvent', [category, action, label, value]);
-    },
-    trackPageView: function(path, fieldNameObj) {
-      logger('trackPageView', ['pageview', path, fieldNameObj]);
-    },
-    applyAppFields: function() {
-      logger('applyAppFields');
-    }
-  });
-  return new Tracker();
+function logger(label, ...params) {
+  let message = Ember.String.fmt('AlertTracker.%@(%@)', label, params);
+  alert(message);
+}
+
+class AlertTracker extends AbstractTracker {
+  set(key, value) {
+    logger('set', key, value);
+  }
+  send(fieldNameObj) {
+    logger('send', fieldNameObj);
+  }
+  sendEvent(category, action, label, value) {
+    logger('sendEvent', category, action, label, value);
+  }
+  trackPageView(path, fieldNameObj) {
+    logger('trackPageView', 'pageview', path, fieldNameObj);
+  }
+}
+export default {
+  factory: () => new AlertTracker()
 };
 ```
