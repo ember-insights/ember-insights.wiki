@@ -2,11 +2,15 @@ The Ember-Insights.js is an Ember.js based framework that lets you gather user-c
 
 Try a [live demo](http://ember-insights.github.io/#example-component) as a simple show case.
 
-## Built-in Tracking Adapters
+## User-Centered Metrics
+
+* [[Task Success Metrics]]
+
+### Tracking Adapters
 
 * `EmberInsights.ConsoleTracker` [[Using Console tracker]]
 * `EmberInsights.GoogleTracker` [[Using Google Analytics tracker]]
 
-## Tracking Metrics
+### Tracking Definition
 
 * `insights` [[Specifying Insights tracking]]
